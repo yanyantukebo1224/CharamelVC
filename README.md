@@ -1,3 +1,50 @@
+# CharamelVC
+
+**Experimental ASR-free voice conversion built on the pretrained AudioDec 48 kHz neural codec.**
+
+> Status: v0.1.0 experimental baseline. The first implementation tests training-free latent-statistics transfer. It is not yet a validated high-quality voice-conversion model.
+
+## Current approach
+
+1. Reuse the pretrained AudioDec encoder, quantizer, and HiFi-GAN vocoder.
+2. Encode source speech and a target-speaker reference into quantized AudioDec latents.
+3. Apply a conservative AdaIN-like channel-statistics transfer from the reference latents to the source latents.
+4. Decode the modified source latents at the original source duration.
+
+No ASR, transcript, HuBERT model, or per-speaker training is used in this baseline. Because AudioDec was trained as a codec rather than a speaker-disentangled VC model, this method is an experiment: speaker similarity and content preservation must be measured, and artifacts are possible.
+
+## Quick start
+
+Install the repository dependencies and download the official AudioDec pretrained exp directory as described below. Then run:
+
+\`\`\`bash
+python convert.py --source source.wav --reference target.wav --output converted.wav --model vctk_v1 --strength 0.35
+\`\`\`
+
+The default model expects mono 48 kHz WAV input. Use \`--cuda -1\` for CPU inference. Increase \`--strength\` gradually; a higher value is not necessarily better.
+
+Run the unit tests with:
+
+\`\`\`bash
+python -m pytest tests
+\`\`\`
+
+## Development principles
+
+- Reuse pretrained weights before considering training.
+- Keep the linguistic information in the source latent sequence.
+- Avoid full-model or discriminator retraining unless experiments prove it is necessary.
+- Benchmark intelligibility, target-speaker similarity, artifacts, latency, and memory separately.
+- Keep experimental transforms behind explicit options until validated.
+
+## License and upstream attribution
+
+This project is based on Meta's AudioDec implementation. The upstream repository states that the majority of AudioDec is licensed under CC BY-NC 4.0, with portions under separate licenses. Review the upstream license and each component's license before redistribution or commercial use. This project is not an official Meta project.
+
+Upstream: https://github.com/facebookresearch/AudioDec
+
+---
+
 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a> This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">Creative Commons Attribution-NonCommercial 4.0 International License</a>.
 
 # AudioDec: An Open-source Streaming High-fidelity Neural Audio Codec
