@@ -17,17 +17,17 @@ No ASR, transcript, HuBERT model, or per-speaker training is used in this baseli
 
 Install the repository dependencies and download the official AudioDec pretrained exp directory as described below. Then run:
 
-\`\`\`bash
+~~~bash
 python convert.py --source source.wav --reference target.wav --output converted.wav --model vctk_v1 --strength 0.35
-\`\`\`
+~~~
 
-The default model expects mono 48 kHz WAV input. Use \`--cuda -1\` for CPU inference. Increase \`--strength\` gradually; a higher value is not necessarily better.
+The default model expects mono 48 kHz WAV input. Use the option --cuda -1 for CPU inference. Increase --strength gradually; a higher value is not necessarily better.
 
 Run the unit tests with:
 
-\`\`\`bash
+~~~bash
 python -m pytest tests
-\`\`\`
+~~~
 
 ## Development principles
 
